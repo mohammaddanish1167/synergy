@@ -1,0 +1,380 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary Institutional Family */
+  --color-navy: #101D3A;
+  --color-navy-deep: #0A1326;
+  --color-navy-soft: #18294F;
+  --color-royal: #2455D6;
+  --color-electric: #367BFF;
+  --color-indigo: #4939A8;
+
+  /* Secondary Academic Family */
+  --color-teal: #159D9A;
+  --color-teal-deep: #0D5D63;
+  --color-teal-mist: #E7F6F5;
+  --color-emerald: #16866A;
+  --color-emerald-mist: #E8F5F0;
+  --color-burgundy: #873B59;
+  --color-burgundy-mist: #F7ECF0;
+  --color-purple: #7655C8;
+
+  /* Accent Family */
+  --color-gold: #D9A441;
+  --color-gold-light: #F2D898;
+  --color-gold-mist: #FBF4E4;
+  --color-coral: #F07865;
+  --color-orange: #F2A45B;
+  --color-lavender: #DCD6FF;
+  --color-lavender-soft: #EEECFF;
+
+  /* Surface & Neutrals */
+  --color-ivory: #F8F7F2;
+  --color-cool: #F0F3F8;
+  --color-soft-blue: #EAF1FF;
+  --color-ink: #121B2E;
+  --color-slate-body: #47546B;
+
+  /* Typography */
+  --font-sans: "DM Sans", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+}
+
+:root {
+  --navy: #101D3A;
+  --navy-deep: #0A1326;
+  --royal: #2455D6;
+  --electric: #367BFF;
+  --indigo: #4939A8;
+  --teal: #159D9A;
+  --teal-deep: #0D5D63;
+  --emerald: #16866A;
+  --burgundy: #873B59;
+  --purple: #7655C8;
+  --gold: #D9A441;
+  --gold-light: #F2D898;
+  --coral: #F07865;
+  --orange: #F2A45B;
+  --lavender: #DCD6FF;
+  --white: #FFFFFF;
+  --ivory: #F8F7F2;
+  --cool: #F0F3F8;
+  --soft-blue: #EAF1FF;
+  --ink: #121B2E;
+  --muted: #526079;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--navy);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--ivory);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: #DCD6FF;
+    color: #101D3A;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A1326;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #2455D6 0%, #7655C8 50%, #D9A441 100%);
+    border-radius: 999px;
+    border: 2px solid #0A1326;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.font-jakarta {
+  font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+}
+
+.font-editorial {
+  font-family: "Playfair Display", Georgia, Cambria, serif;
+}
+
+.editorial-eyebrow {
+  font-family: "Plus Jakarta Sans", "DM Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(110deg, #F5DFA9 0%, #D9A441 55%, #F2A45B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-royal {
+  background: linear-gradient(110deg, #101D3A 0%, #2455D6 55%, #4939A8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-azure {
+  background: linear-gradient(110deg, #98C2FF 0%, #52D1CF 55%, #DCD6FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Refined Atmospheric Textures */
+.texture-paper {
+  background-image: radial-gradient(rgba(16, 29, 58, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.texture-meridian {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.texture-grain {
+  position: relative;
+}
+
+.texture-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+/* Layered Institutional Shadows */
+.shadow-institutional {
+  box-shadow: 0 20px 55px -20px rgba(16, 29, 58, 0.16), 0 4px 16px -6px rgba(16, 29, 58, 0.06);
+}
+
+.shadow-institutional-lg {
+  box-shadow: 0 32px 72px -24px rgba(16, 29, 58, 0.28), 0 8px 24px -10px rgba(16, 29, 58, 0.12);
+}
+
+.shadow-gold-glow {
+  box-shadow: 0 14px 36px -10px rgba(217, 164, 65, 0.42);
+}
+
+/* Smooth Marquee Animation */
+@keyframes institutional-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-smooth {
+  animation: institutional-marquee 40s linear infinite;
+}
+
+.marquee-smooth:hover {
+  animation-play-state: paused;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 64s linear infinite;
+}
+
+@keyframes gradient-drift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-gradient-drift {
+  background-size: 200% 200%;
+  animation: gradient-drift 16s ease infinite;
+}
+
+/* Focus Accessibility */
+.focus-gold:focus-visible {
+  outline: 2px solid #D9A441;
+  outline-offset: 3px;
+}
+
+/* Editorial Drop Cap */
+.editorial-dropcap::first-letter {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.55rem;
+  padding-top: 0.25rem;
+  color: #873B59;
+}
+
+/* Display system used across the redesigned site */
+.display {
+  font-family: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+
+.serif {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-transform: none;
+}
+
+.eyebrow {
+  font-family: "Plus Jakarta Sans", "DM Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, #f6e7c1 0%, #d9a441 42%, #f2a45b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #d9a441;
+  outline-offset: 3px;
+}
+
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  background: #101d3a;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.marquee-track {
+  animation: institutional-marquee 36s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Inner pages keep their content, but sit inside the same atmosphere */
+[data-page]:not([data-page="/"]):not([data-page="/about"]) main {
+  background:
+    radial-gradient(900px 380px at 100% 0%, rgba(220, 214, 255, 0.55), transparent 60%),
+    radial-gradient(720px 360px at 0% 12%, rgba(232, 160, 74, 0.16), transparent 55%),
+    #f7f3ea;
+}
+
+[data-page="/mba"] main::before,
+[data-page="/phd"] main::before,
+[data-page="/dba"] main::before,
+[data-page="/honorary-doctorate"] main::before,
+[data-page="/honorary-professorship"] main::before,
+[data-page="/kennedy-university"] main::before,
+[data-page="/american-management-university"] main::before,
+[data-page="/kennedy-baptist-university"] main::before,
+[data-page="/central-global-university"] main::before,
+[data-page="/euro-asian-university"] main::before,
+[data-page="/enroll"] main::before,
+[data-page="/pay"] main::before {
+  content: "";
+  display: block;
+  height: 280px;
+  margin-bottom: -168px;
+  background:
+    linear-gradient(180deg, rgba(7, 20, 34, 0.25), rgba(7, 20, 34, 0.55)),
+    url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=70")
+      center 40% / cover no-repeat;
+}
+
+[data-page]:not([data-page="/"]) main h1,
+[data-page]:not([data-page="/"]) main h2 {
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.035em;
+}
+
+[data-page]:not([data-page="/"]) main .bg-indigo-600,
+[data-page]:not([data-page="/"]) main .from-blue-500,
+[data-page]:not([data-page="/"]) main .from-indigo-600 {
+  --tw-gradient-from: #1e4fd7;
+}
+
+[data-page]:not([data-page="/"]) main .bg-indigo-600 {
+  background-color: #1b3e9c;
+}
+
+[data-page]:not([data-page="/"]) main .bg-indigo-50,
+[data-page]:not([data-page="/"]) main .bg-indigo-100 {
+  background-color: #e4eefb;
+}
+
+[data-page]:not([data-page="/"]) main .text-indigo-600,
+[data-page]:not([data-page="/"]) main .text-indigo-700 {
+  color: #1e4fd7;
+}
+
+[data-page]:not([data-page="/"]) main .border-indigo-600 {
+  border-color: #1e4fd7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
